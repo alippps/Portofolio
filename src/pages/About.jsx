@@ -1,14 +1,15 @@
 import styles from "../styles/About.module.css";
 import { stats, experience } from "../data/portfolioData";
 import SkillsMarquee from "../components/SkillsMarquee";
+import BrickScene from "../components/BrickScene";
 
 export default function About() {
   return (
     <section id="about" className={styles.about}>
       <div className="container">
         <div className={`${styles.aboutGrid} reveal`}>
-          {/* Left: Bio */}
-          <div>
+          {/* Left: bio, with the numbers underneath as a legend */}
+          <div className={styles.aboutCopy}>
             <div className="section-head">
               <p className="section-label">About Me</p>
               <h2 className="section-title">Who Am I?</h2>
@@ -26,17 +27,19 @@ export default function About() {
                 product grows.
               </p>
             </div>
+
+            <dl className={styles.statsRow}>
+              {stats.map(({ number, description }) => (
+                <div className={styles.stat} key={description}>
+                  <dt className={styles.statDesc}>{description}</dt>
+                  <dd className={styles.statNum}>{number}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          {/* Right: Stats */}
-          <div className={styles.statsRow}>
-            {stats.map(({ number, description }) => (
-              <div className={styles.statCard} key={description}>
-                <div className={styles.statNum}>{number}</div>
-                <div className={styles.statDesc}>{description}</div>
-              </div>
-            ))}
-          </div>
+          {/* Right: the brick stack */}
+          <BrickScene />
         </div>
 
         {/* Experience */}
@@ -45,22 +48,20 @@ export default function About() {
           <ol className={styles.timeline}>
             {experience.map((job) => (
               <li key={`${job.company}-${job.period}`} className={styles.job}>
-                <div className={styles.jobHead}>
-                  <div>
-                    <h3 className={styles.jobRole}>{job.role}</h3>
-                    <p className={styles.jobCompany}>{job.company}</p>
+                <span className={styles.jobPeriod}>{job.period}</span>
+                <div>
+                  <h3 className={styles.jobRole}>{job.role}</h3>
+                  <p className={styles.jobCompany}>{job.company}</p>
+                  <ul className={styles.jobPoints}>
+                    {job.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <div className={styles.jobTags}>
+                    {job.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
                   </div>
-                  <span className={styles.jobPeriod}>{job.period}</span>
-                </div>
-                <ul className={styles.jobPoints}>
-                  {job.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                <div className={styles.jobTags}>
-                  {job.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
                 </div>
               </li>
             ))}

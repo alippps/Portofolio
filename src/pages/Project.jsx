@@ -28,11 +28,6 @@ export default function Project() {
               style={{ transitionDelay: `${index * 0.08}s` }}
             >
               <div className={`${styles.projectPreview} ${styles[project.preview]}`}>
-                <div className={styles.previewChrome}>
-                  <span />
-                  <span />
-                  <span />
-                </div>
                 {project.image ? (
                   <img
                     src={project.image}
@@ -61,7 +56,10 @@ export default function Project() {
               <div className={styles.cardBody}>
                 <div className={styles.cardTop}>
                   <div className={styles.projIcon}>{project.icon}</div>
-                  <span className={styles.projSubtitle}>{project.subtitle}</span>
+                  <span className={styles.projSubtitle}>
+                    <span className={styles.projIndex}>{String(index + 1).padStart(2, "0")}</span>
+                    {project.subtitle}
+                  </span>
                 </div>
 
                 <h3 className={styles.projTitle}>{project.title}</h3>
@@ -113,11 +111,6 @@ export default function Project() {
             </button>
 
             <div className={`${styles.projectPreview} ${styles.modalPreview} ${styles[selectedProject.preview]}`}>
-              <div className={styles.previewChrome}>
-                <span />
-                <span />
-                <span />
-              </div>
               {selectedProject.image ? (
                 <img
                   src={selectedProject.image}

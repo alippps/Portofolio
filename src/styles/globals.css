@@ -81,21 +81,33 @@ section {
 }
 
 /* Shared typography */
+/* Mono label with a short accent rule, the same mark as the hero's role line */
 .section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--accent);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--muted);
   text-transform: uppercase;
-  margin-bottom: 0.6rem;
-  font-family: var(--font-body);
+  margin-bottom: 0.9rem;
+}
+
+.section-label::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--accent);
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: clamp(2rem, 3.5vw, 3rem);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   line-height: 1.1;
   margin-bottom: 1.5rem;
 }
@@ -118,20 +130,18 @@ section {
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .btn-primary {
   background: var(--accent);
   color: #07070b;
   border: none;
-  font-weight: 700;
-  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.22);
+  font-weight: 600;
 }
 
 .btn-primary:hover {
   background: #fb923c;
-  box-shadow: 0 8px 28px rgba(249, 115, 22, 0.34);
 }
 
 .btn-outline {
@@ -144,37 +154,13 @@ section {
 }
 
 .btn-outline:hover {
-  border-color: rgba(249, 115, 22, 0.4);
-  color: var(--accent);
-}
-
-@keyframes fadeDown {
-  from { opacity: 0; transform: translateY(-20px); }
-  to { opacity: 1; transform: translateY(0); }
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text);
 }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeLeft {
-  from { opacity: 0; transform: translateX(40px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
 }
 
 @media (max-width: 768px) {

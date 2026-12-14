@@ -2,114 +2,148 @@
   background: var(--bg2);
 }
 
-/* Bio and stats share the row; stats sit level with the bio's bottom edge */
+/* Bio on the left, the brick figure on the right */
 .aboutGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(2.5rem, 5vw, 5rem);
-  align-items: end;
+  align-items: center;
 }
 
 .subLabel {
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .aboutText {
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.8;
+  max-width: 540px;
 }
 
 .aboutText p + p {
   margin-top: 1rem;
 }
 
+/* Numbers read as a legend, the same way as the hero */
 .statsRow {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
 }
 
-.statCard {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem 1rem;
-  text-align: center;
+.stat {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 128px;
-  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
-}
-
-.statCard:hover {
-  border-color: rgba(249, 115, 22, 0.28);
-  box-shadow: 0 8px 32px rgba(249, 115, 22, 0.08);
-  transform: translateY(-3px);
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.35rem;
 }
 
 .statNum {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
-  line-height: 1.1;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
   color: var(--text);
 }
 
 .statDesc {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.4;
-  margin-top: 0.4rem;
+  opacity: 0.75;
 }
 
+/* Brick figure */
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bricks {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 1s ease;
+  /* Let the floor grid run out softly instead of ending in a hard square */
+  -webkit-mask-image: radial-gradient(ellipse 70% 68% at 50% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 68% at 50% 50%, #000 60%, transparent 100%);
+}
+
+.bricks[data-ready="true"] {
+  opacity: 1;
+}
+
+.bricks canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.figCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.figCaption span:first-child {
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+/* Experience: period in its own column, entries split by hairlines */
 .experience {
-  margin-top: 4.5rem;
+  margin-top: 5rem;
 }
 
 .timeline {
   list-style: none;
-  display: grid;
-  gap: 1rem;
+  border-top: 1px solid var(--border);
 }
 
 .job {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 2px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 1.5rem 1.75rem;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 2rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.jobHead {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
+.jobPeriod {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  padding-top: 0.3rem;
 }
 
 .jobRole {
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .jobCompany {
-  color: var(--accent);
-  font-size: 0.88rem;
-  font-weight: 500;
-  margin-top: 0.2rem;
-}
-
-.jobPeriod {
   color: var(--muted);
-  font-size: 0.8rem;
-  white-space: nowrap;
-  padding: 0.25rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  font-size: 0.88rem;
+  margin-top: 0.2rem;
 }
 
 .jobPoints {
@@ -120,6 +154,13 @@
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.65;
+  max-width: 720px;
+  /* Nested in the <ol>, so browsers would default to hollow circles */
+  list-style-type: square;
+}
+
+.jobPoints li::marker {
+  color: var(--accent);
 }
 
 .jobTags {
@@ -130,27 +171,52 @@
 }
 
 .jobTags span {
-  font-size: 0.72rem;
-  padding: 0.25rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.22rem 0.55rem;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.05);
   color: var(--muted);
   border: 1px solid var(--border);
 }
 
 .techStack {
-  margin-top: 4.5rem;
+  margin-top: 5rem;
 }
 
 @media (max-width: 900px) {
-  .aboutGrid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .aboutGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .figure {
+    max-width: 520px;
+    width: 100%;
+    margin-inline: auto;
+  }
 }
 
-/* Three stats stay on one row on phones: no orphan card */
 @media (max-width: 640px) {
-  .statsRow { gap: 0.6rem; }
-  .statCard { padding: 1.1rem 0.5rem; min-height: 108px; }
-  .statDesc { font-size: 0.72rem; }
-  .job { padding: 1.25rem; }
-  .experience, .techStack { margin-top: 3.5rem; }
+  .statsRow {
+    gap: 1rem;
+  }
+
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    padding: 1.4rem 0;
+  }
+
+  .jobPeriod {
+    padding-top: 0;
+  }
+
+  .experience,
+  .techStack {
+    margin-top: 3.5rem;
+  }
+
+  .figCaption span:last-child {
+    text-align: right;
+  }
 }

@@ -18,7 +18,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.4rem;
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  transition: border-color 0.3s;
   flex: 0 1 calc((100% - 2 * var(--grid-gap)) / 3);
   min-width: 0;
   display: flex;
@@ -41,9 +41,7 @@
 }
 
 .certCard:hover {
-  transform: translateY(-5px);
-  border-color: rgba(249, 115, 22, 0.25);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(249, 115, 22, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .certCard:hover::before {
@@ -99,28 +97,13 @@
   transition: background 0.3s, border-color 0.3s;
 }
 
-.certCard:hover /* Text column fills the card so the date always sits on the bottom edge */
-.certText {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-}
-
-.certText .certDate {
-  margin-top: auto;
-  padding-top: 0.5rem;
-}
-
-.certIcon {
-  background: rgba(249, 115, 22, 0.1);
-  border-color: rgba(249, 115, 22, 0.25);
+.certCard:hover .certIcon {
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .certTitle {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.95rem;
   margin-bottom: 0.3rem;
   line-height: 1.3;
@@ -134,8 +117,9 @@
 }
 
 .certDate {
+  font-family: var(--font-mono);
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -144,7 +128,6 @@
 /* Contact */
 .contact {
   background: var(--bg);
-  background-image: radial-gradient(ellipse 60% 50% at 50% 80%, rgba(249, 115, 22, 0.05) 0%, transparent 70%);
 }
 
 /* Both columns start on the same line under the shared header and end on the
@@ -179,8 +162,8 @@
 }
 
 .contactSubLabel {
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -210,8 +193,7 @@
 
 .socialLink:hover {
   background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(249, 115, 22, 0.3);
-  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .contactLink {
@@ -237,8 +219,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent);
-  background: rgba(249, 115, 22, 0.08);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
 }
 
 .contactLink strong {
@@ -261,8 +244,7 @@
 
 .contactLink:hover {
   background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(249, 115, 22, 0.3);
-  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 /* Inbox */
@@ -434,7 +416,6 @@
 
 .msgSendBtn:not(:disabled):hover {
   background: #fb923c;
-  transform: scale(1.08);
 }
 
 .msgSendBtn.sent {

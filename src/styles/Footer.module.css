@@ -15,7 +15,7 @@
 }
 
 .footer span {
-  color: var(--accent);
+  color: var(--text);
 }
 
 .toTop {
@@ -25,7 +25,7 @@
 }
 
 .toTop:hover {
-  color: var(--accent);
+  color: var(--text);
 }
 
 @media (max-width: 480px) {

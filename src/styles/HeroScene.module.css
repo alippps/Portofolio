@@ -1,17 +1,23 @@
 /* Full-bleed layer behind the hero content */
 .scene {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  /* Lower half only: the field reads as a floor under the content, never behind the copy */
-  top: 46%;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 1.2s ease;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 28%, #000 55%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.5) 28%, #000 55%);
+  transition: opacity 1.6s ease;
+  /*
+    Two masks, intersected: fade in below the navbar, and keep the lines
+    faint behind the copy on the left so the text always reads first.
+  */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 4%, #000 34%, #000 82%, transparent 100%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.45) 35%, #000 65%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 4%, #000 34%, #000 82%, transparent 100%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.45) 35%, #000 65%);
+  mask-composite: intersect;
 }
 
 .scene[data-ready="true"] {
@@ -24,15 +30,10 @@
   height: 100%;
 }
 
-/* Stacked layouts are shorter: start the field lower so it stays under the buttons */
+/* Stacked layout: the copy spans the full width, so dim the whole field evenly */
 @media (max-width: 900px) {
   .scene {
-    top: 60%;
-  }
-}
-
-@media (max-width: 640px) {
-  .scene {
-    top: 68%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 10%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.55) 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 10%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.55) 85%, transparent 100%);
   }
 }

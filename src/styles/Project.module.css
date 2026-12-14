@@ -26,27 +26,11 @@
   min-width: 0;
   position: relative;
   overflow: hidden;
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-
-.projCard::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(110, 231, 183, 0.06), rgba(129, 140, 248, 0.06));
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
+  transition: border-color 0.3s;
 }
 
 .projCard:hover {
-  transform: translateY(-6px);
-  border-color: rgba(249, 115, 22, 0.22);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-}
-
-.projCard:hover::before {
-  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .projectPreview {
@@ -68,40 +52,19 @@
   padding: 0 0.25rem 0.25rem;
 }
 
-.landing {
-  background:
-    linear-gradient(135deg, rgba(129, 140, 248, 0.34), transparent 50%),
-    linear-gradient(160deg, #111118 0%, #18212d 100%);
-}
-
-.finance {
-  background:
-    linear-gradient(135deg, rgba(110, 231, 183, 0.32), transparent 48%),
-    linear-gradient(160deg, #101814 0%, #1a2430 100%);
-}
-
-.coffee {
-  background:
-    linear-gradient(135deg, rgba(245, 158, 11, 0.22), transparent 48%),
-    linear-gradient(160deg, #17120e 0%, #251b15 100%);
-}
-
-.movie {
-  background:
-    linear-gradient(135deg, rgba(147, 197, 253, 0.28), transparent 48%),
-    linear-gradient(160deg, #10131d 0%, #161f34 100%);
-}
-
-.whatsapp {
-  background:
-    linear-gradient(135deg, rgba(37, 211, 102, 0.28), transparent 48%),
-    linear-gradient(160deg, #0e1510 0%, #142018 100%);
-}
-
+/* Placeholder previews (no screenshot): one neutral surface with a faint
+   survey grid, instead of a different colour wash per project */
+.landing,
+.finance,
+.coffee,
+.movie,
+.whatsapp,
 .financeos {
-  background:
-    linear-gradient(135deg, rgba(52, 211, 153, 0.3), transparent 48%),
-    linear-gradient(160deg, #0e1712 0%, #152215 100%);
+  background-color: #101016;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Same aspect ratio for screenshots and placeholders, so previews line up */
@@ -116,25 +79,7 @@
 }
 
 .projCard:hover .cardPreviewImage {
-  transform: scale(1.03);
-}
-
-.previewChrome {
-  height: 34px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0 0.8rem;
-  background: rgba(10, 10, 15, 0.68);
-  border-bottom: 1px solid var(--border);
-}
-
-.previewChrome span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.24);
+  transform: scale(1.02);
 }
 
 .previewBody {
@@ -206,17 +151,25 @@
 }
 
 .projSubtitle {
-  color: var(--accent);
-  font-size: 0.74rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-align: right;
+}
+
+.projIndex {
+  color: var(--accent);
 }
 
 .projTitle {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   font-size: 1.2rem;
   margin-bottom: 0.5rem;
 }
@@ -241,10 +194,10 @@
 }
 
 .projTag {
-  font-size: 0.72rem;
-  padding: 0.25rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.22rem 0.55rem;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.05);
   color: var(--muted);
   border: 1px solid var(--border);
 }
@@ -271,7 +224,7 @@
   justify-content: center;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
 
 .detailBtn {
@@ -284,9 +237,9 @@
 .projectActions a:hover,
 .detailBtn:hover,
 .closeBtn:hover {
-  color: var(--accent);
-  border-color: rgba(249, 115, 22, 0.3);
-  transform: translateY(-2px);
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .modalOverlay {
