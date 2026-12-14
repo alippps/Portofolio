@@ -139,3 +139,7 @@ exception
   when duplicate_object then null;
 end
 $$;
+
+-- Make the REST API see the new table right away instead of answering
+-- "Could not find the table 'public.comments' in the schema cache".
+notify pgrst, 'reload schema';

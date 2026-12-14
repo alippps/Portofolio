@@ -9,7 +9,9 @@ build/
 .env
 .env.local
 .env.production
-.env.example
+
+# Vercel CLI (vercel link / vercel env pull)
+.vercel/
 
 # OS files
 .DS_Store

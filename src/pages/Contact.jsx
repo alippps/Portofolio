@@ -47,7 +47,10 @@ export default function Contact() {
         .select("*")
         .order("created_at", { ascending: true });
       if (cancelled) return;
-      if (fetchError) setLoadFailed(true);
+      if (fetchError) {
+        if (import.meta.env.DEV) console.error("[guestbook] load failed:", fetchError);
+        setLoadFailed(true);
+      }
       else if (data) setMessages(data);
       setLoading(false);
 
@@ -112,6 +115,7 @@ export default function Contact() {
     setSending(false);
 
     if (insertError) {
+      if (import.meta.env.DEV) console.error("[guestbook] send failed:", insertError);
       // The rate-limit trigger raises a message meant for the visitor;
       // anything else is an internal detail not worth exposing.
       const raised = insertError.message || "";
