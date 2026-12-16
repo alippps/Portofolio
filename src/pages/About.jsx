@@ -1,6 +1,6 @@
 import styles from "../styles/About.module.css";
-import { stats, experience } from "../data/portfolioData";
-import SkillsMarquee from "../components/SkillsMarquee";
+import { experience } from "../data/portfolioData";
+import TechStack from "../components/TechStack";
 import BrickScene from "../components/BrickScene";
 
 export default function About() {
@@ -8,11 +8,12 @@ export default function About() {
     <section id="about" className={styles.about}>
       <div className="container">
         <div className={`${styles.aboutGrid} reveal`}>
-          {/* Left: bio, with the numbers underneath as a legend */}
+          {/* Left: what I care about, then the short bio */}
           <div className={styles.aboutCopy}>
             <div className="section-head">
-              <p className="section-label">About Me</p>
-              <h2 className="section-title">Who Am I?</h2>
+              <h2 className="section-title">
+                Clear interfaces, reliable APIs, readable code.
+              </h2>
             </div>
 
             <div className={styles.aboutText}>
@@ -27,15 +28,6 @@ export default function About() {
                 product grows.
               </p>
             </div>
-
-            <dl className={styles.statsRow}>
-              {stats.map(({ number, description }) => (
-                <div className={styles.stat} key={description}>
-                  <dt className={styles.statDesc}>{description}</dt>
-                  <dd className={styles.statNum}>{number}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
           {/* Right: the brick stack */}
@@ -44,13 +36,13 @@ export default function About() {
 
         {/* Experience */}
         <div className={`${styles.experience} reveal`}>
-          <p className={`section-label ${styles.subLabel}`}>Experience</p>
+          <h3 className={`section-label ${styles.subLabel}`}>Experience</h3>
           <ol className={styles.timeline}>
             {experience.map((job) => (
               <li key={`${job.company}-${job.period}`} className={styles.job}>
                 <span className={styles.jobPeriod}>{job.period}</span>
                 <div>
-                  <h3 className={styles.jobRole}>{job.role}</h3>
+                  <h4 className={styles.jobRole}>{job.role}</h4>
                   <p className={styles.jobCompany}>{job.company}</p>
                   <ul className={styles.jobPoints}>
                     {job.points.map((point) => (
@@ -68,10 +60,9 @@ export default function About() {
           </ol>
         </div>
 
-        {/* Tech Stack Marquee */}
+        {/* Tech Stack, grouped by layer */}
         <div className={`${styles.techStack} reveal`}>
-          <p className={`section-label ${styles.subLabel}`}>Tech Stack</p>
-          <SkillsMarquee />
+          <TechStack />
         </div>
       </div>
     </section>

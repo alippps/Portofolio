@@ -1,15 +1,9 @@
-import { FaAngular, FaGithub, FaInstagram, FaLinkedin, FaRegNewspaper, FaCode, FaWhatsapp, FaFileCode, FaRedhat } from "react-icons/fa";
-import { FaFilm, FaRegAddressCard, FaGolang } from "react-icons/fa6";
+import { FaAngular, FaGithub, FaInstagram, FaLinkedin, FaRegNewspaper, FaWhatsapp } from "react-icons/fa";
+import { FaFilm, FaRegAddressCard } from "react-icons/fa6";
 import { MdAttachMoney } from "react-icons/md";
 import { GiCoffeeCup } from "react-icons/gi";
 import { IoNewspaper, IoTrophy } from "react-icons/io5";
-import { AiOutlineKubernetes } from "react-icons/ai";
 import { PiCertificate } from "react-icons/pi";
-import {
-  SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiNodedotjs,
-  SiExpress, SiPostgresql, SiTailwindcss, SiDocker, SiGit, SiFigma, SiPython, SiApachetomcat, SiApachekafka,
-  SiPhp, SiLaravel,
-} from "react-icons/si";
 
 export const projects = [
   {
@@ -157,29 +151,15 @@ export const certificates = [
   },
 ];
 
-export const skills = [
-  { name: "Angular",     icon: <FaAngular           size={22} color="#dd0031" /> },
-  { name: "TypeScript",  icon: <SiTypescript        size={22} color="#3178c6" /> },
-  { name: "JavaScript",  icon: <SiJavascript        size={22} color="#f7df1e" /> },
-  { name: "React",       icon: <SiReact             size={22} color="#61dafb" /> },
-  { name: "Next.js",     icon: <SiNextdotjs         size={22} color="#ffffff" /> },
-  { name: "PHP",         icon: <SiPhp               size={22} color="#8892bf" /> },
-  { name: "Laravel",     icon: <SiLaravel           size={22} color="#ff2d20" /> },
-  { name: "Node.js",     icon: <SiNodedotjs         size={22} color="#43a047" /> },
-  { name: "Express",     icon: <SiExpress           size={22} color="#aaaaaa" /> },
-  { name: "PostgreSQL",  icon: <SiPostgresql        size={22} color="#4169e1" /> },
-  { name: "REST API",    icon: <FaCode              size={22} color="#22d3ee" /> },
-  { name: "BIRT",        icon: <FaFileCode          size={22} color="#22d3ee" /> },
-  { name: "TailwindCSS", icon: <SiTailwindcss       size={22} color="#06b6d4" /> },
-  { name: "Go",          icon: <FaGolang            size={22} color="#00add8" /> },
-  { name: "Docker",      icon: <SiDocker            size={22} color="#2496ed" /> },
-  { name: "Kubernetes",  icon: <AiOutlineKubernetes size={22} color="#326ce5" /> },
-  // { name: "Kafka",       icon: <SiApachekafka       size={22} color="#e5e7eb" /> },
-  { name: "Tomcat",      icon: <SiApachetomcat      size={22} color="#f8dc75" /> },
-  // { name: "Red Hat",     icon: <FaRedhat            size={22} color="#ee0000" /> },
-  { name: "Git",         icon: <SiGit               size={22} color="#f05032" /> },
-  { name: "Figma",       icon: <SiFigma             size={22} color="#f24e1e" /> },
-  { name: "Python",      icon: <SiPython            size={22} color="#ffd43b" /> },
+// Tech Stack section, grouped by layer. Whether a tool is "used at work" is
+// read from the experience tags below, so keep those in sync instead of
+// flagging it here.
+export const stackGroups = [
+  { layer: "Frontend",    items: ["Angular", "TypeScript", "JavaScript", "React", "Next.js", "TailwindCSS"] },
+  { layer: "Backend",     items: ["Go", "Node.js", "Express", "PHP", "Laravel", "Python"] },
+  { layer: "Data & APIs", items: ["PostgreSQL", "REST API", "BIRT"] },
+  { layer: "Infra",       items: ["Docker", "Kubernetes", "Tomcat"] }, // Kafka, Red Hat: not shown for now
+  { layer: "Tools",       items: ["Git", "Figma"] },
 ];
 
 // Work history shown in the About section. Keep in sync with the CV.
@@ -194,14 +174,8 @@ export const experience = [
       "Develop BIRT reports for internal business processes and fix production issues with backend and QA teams.",
       "Troubleshoot Kubernetes and Tomcat deployments, including missing environment variables and resource quota errors.",
     ],
-    tags: ["Angular", "TypeScript", "PostgreSQL", "BIRT", "REST API", "Kubernetes", "Tomcat"],
+    tags: ["Angular", "TypeScript", "Go", "PostgreSQL", "BIRT", "REST API", "Kubernetes", "Tomcat"],
   },
-];
-
-export const stats = [
-  { number: "2+", description: "Years of Experience" },
-  { number: "15+", description: "Projects Completed" },
-  { number: String(projects.length), description: "Featured Projects" },
 ];
 
 export const navLinks = ["Home", "About", "Project", "Certificate", "Contact"];

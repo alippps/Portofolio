@@ -10,6 +10,12 @@
   align-items: center;
 }
 
+/* The heading leads straight into the bio, so it sits closer than the
+   default section header */
+.aboutCopy :global(.section-head) {
+  margin-bottom: 1.75rem;
+}
+
 .subLabel {
   margin-bottom: 1.25rem;
 }
@@ -23,41 +29,6 @@
 
 .aboutText p + p {
   margin-top: 1rem;
-}
-
-/* Numbers read as a legend, the same way as the hero */
-.statsRow {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-top: 2.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 0.35rem;
-}
-
-.statNum {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--text);
-}
-
-.statDesc {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  opacity: 0.75;
 }
 
 /* Brick figure */
@@ -197,10 +168,6 @@
 }
 
 @media (max-width: 640px) {
-  .statsRow {
-    gap: 1rem;
-  }
-
   .job {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;

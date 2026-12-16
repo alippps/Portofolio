@@ -147,7 +147,6 @@ export default function Contact() {
     <section id="contact" className={s.contact}>
       <div className="container">
         <div className="section-head reveal">
-          <p className="section-label">Contact</p>
           <h2 className="section-title">Let's Work Together</h2>
           <p className="section-lead">
             Have a website, landing page, or dashboard idea? I take on freelance

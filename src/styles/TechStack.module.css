@@ -1,0 +1,153 @@
+/* Spec sheet: the hero's Stack legend written out in full. The first column
+   is 200px + the 2rem gap of the Experience timeline above, so layer names
+   line up with the job dates and the tool lists with the job titles. */
+
+.sheet {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+/* Header row: section label in the corner, column names beside it,
+   all on one line above the first hairline */
+.sheet thead td,
+.sheet thead th {
+  padding: 0 2rem 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: bottom;
+}
+
+.corner {
+  width: calc(200px + 2rem);
+}
+
+.sheet thead th {
+  width: 30%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sheet thead th:last-child {
+  width: auto;
+}
+
+.label {
+  margin-bottom: 0;
+}
+
+.sheet tbody th,
+.sheet tbody td {
+  padding: 1.3rem 2rem 1.3rem 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: baseline;
+}
+
+.sheet tbody th {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.work .list {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.side .list {
+  color: var(--muted);
+}
+
+.none {
+  color: var(--muted);
+  opacity: 0.5;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Phone: each layer becomes a small block, the column names move in front
+   of each list, and a layer with nothing in a column skips that line */
+@media (max-width: 640px) {
+  .sheet,
+  .sheet thead,
+  .sheet tbody,
+  .sheet tr {
+    display: block;
+  }
+
+  .sheet thead th {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sheet thead td.corner {
+    display: block;
+    width: auto;
+    padding-right: 0;
+  }
+
+  .sheet tbody tr {
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sheet tbody th {
+    display: block;
+    padding: 0 0 0.6rem;
+    border: 0;
+  }
+
+  .sheet tbody td {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.2rem 0;
+    border: 0;
+  }
+
+  .sheet tbody td::before {
+    content: attr(data-label);
+    padding-top: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .sheet tbody td.empty {
+    display: none;
+  }
+
+  .list {
+    gap: 0.3rem 1.1rem;
+  }
+}

@@ -7,7 +7,6 @@ export default function Certificate() {
     <section id="certificate" className={s.sertifikat}>
       <div className="container">
         <div className="section-head reveal">
-          <p className="section-label">Achievement</p>
           <h2 className="section-title">Certificate &amp; Award</h2>
           <p className="section-lead">Professional certifications, courses, and competition results.</p>
         </div>

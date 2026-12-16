@@ -15,7 +15,6 @@ export default function Project() {
     <section id="project" className={styles.project}>
       <div className="container">
         <div className="section-head reveal">
-          <p className="section-label">Portfolio</p>
           <h2 className="section-title">Featured Projects</h2>
           <p className="section-lead">Selected work, from landing pages and dashboards to full-stack apps.</p>
         </div>
