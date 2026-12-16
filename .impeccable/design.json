@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T11:05:40+00:00",
+  "generatedAt": "2026-12-16T11:33:39+00:00",
   "title": "Design System: Alif Farhan Portfolio",
   "extensions": {
     "colorMeta": {
@@ -194,9 +194,13 @@
         "displayName": "Headline",
         "purpose": "Section titles."
       },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The positioning sentence under the hero name. One per page."
+      },
       "title": {
         "displayName": "Title",
-        "purpose": "Job role, project card title."
+        "purpose": "Job role, project plate title."
       },
       "title-small": {
         "displayName": "Title Small",
@@ -208,7 +212,7 @@
       },
       "body-small": {
         "displayName": "Body Small",
-        "purpose": "Card descriptions, experience bullets, contact details."
+        "purpose": "Project descriptions, experience bullets, contact details."
       },
       "nav": {
         "displayName": "Nav",
@@ -312,6 +316,14 @@
       "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0.75rem 1.5rem;border-radius:8px;background:rgba(7,7,11,0.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--border, rgba(255,255,255,0.07));color:var(--muted, #8a8a9a);font-family:Inter, sans-serif;font-size:0.88rem;font-weight:600;letter-spacing:0.01em;text-decoration:none;transition:transform 0.2s,color 0.2s,border-color 0.2s}.ds-btn-outline:hover{color:var(--text, #f2f2f4);border-color:rgba(255,255,255,0.2);transform:translateY(-1px)}.ds-btn-outline:focus-visible{outline:2px solid var(--accent, #f97316);outline-offset:3px}.ds-btn-outline:active{transform:translateY(0)}"
     },
     {
+      "name": "Text Link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Quiet action inside the legend or a plate (Download CV, Details); underline turns Survey Orange on hover.",
+      "html": "<a class=\"ds-text-link\" href=\"#\">Download CV <span>PDF</span></a>",
+      "css": ".ds-text-link{display:inline-flex;align-items:center;gap:0.45rem;min-height:40px;font-family:Inter, sans-serif;font-size:0.85rem;font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:0.3em;transition:color 0.2s,text-decoration-color 0.2s;color:var(--text, #f2f2f4);text-decoration-color:rgba(255,255,255,0.25)}.ds-text-link span{display:inline-block;font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.68rem;letter-spacing:0.08em;color:var(--muted, #8a8a9a)}.ds-text-link:hover{text-decoration-color:var(--accent, #f97316)}.ds-text-link:focus-visible{outline:2px solid var(--accent, #f97316);outline-offset:3px}.ds-text-link:active{color:var(--muted, #8a8a9a)}"
+    },
+    {
       "name": "Nav Pill",
       "kind": "nav",
       "refersTo": "nav-pill",
@@ -333,7 +345,7 @@
       "refersTo": "label",
       "description": "Hero facts written as map-legend entries: mono label over a plain value.",
       "html": "<dl class=\"ds-legend\"><div><dt>Based</dt><dd>Jakarta, Indonesia<span>6.21° S, 106.85° E</span></dd></div><div><dt>Experience</dt><dd>2+ years<span>15+ projects shipped</span></dd></div><div><dt>Status</dt><dd><i></i>Available for freelance</dd></div></dl>",
-      "css": ".ds-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2rem;margin:0;padding-top:1.4rem;border-top:1px solid var(--border, rgba(255,255,255,0.07))}.ds-legend dt{font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted, #8a8a9a);opacity:0.7;margin-bottom:0.5rem}.ds-legend dd{margin:0;font-family:Inter, sans-serif;font-size:0.86rem;line-height:1.55;color:var(--text, #f2f2f4)}.ds-legend dd span{display:block;font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.74rem;color:var(--muted, #8a8a9a)}.ds-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:0.55rem}"
+      "css": ".ds-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2rem;margin:0;padding-top:1.4rem;border-top:1px solid var(--border, rgba(255,255,255,0.07))}.ds-legend dt{font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted, #8a8a9a);margin-bottom:0.5rem}.ds-legend dd{margin:0;font-family:Inter, sans-serif;font-size:0.86rem;line-height:1.55;color:var(--text, #f2f2f4)}.ds-legend dd span{display:block;font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.74rem;color:var(--muted, #8a8a9a)}.ds-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:0.55rem}"
     },
     {
       "name": "Spec Sheet",
@@ -352,12 +364,12 @@
       "css": ".ds-tag{display:inline-block;font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.7rem;padding:0.22rem 0.55rem;border-radius:4px;color:var(--muted, #8a8a9a);border:1px solid var(--border, rgba(255,255,255,0.07))}"
     },
     {
-      "name": "Project Card",
+      "name": "Project Plate",
       "kind": "card",
-      "refersTo": "card",
-      "description": "Flat graphite card with a 16:9 preview; border brightens on hover.",
-      "html": "<article class=\"ds-card\"><div class=\"ds-card-preview\"></div><h3>FinanceOS</h3><p>A personal finance app for tracking daily income, expenses, budget, and account balance.</p><span class=\"ds-tag\">TypeScript</span></article>",
-      "css": ".ds-card{max-width:360px;padding:1rem;border-radius:12px;background:var(--card, #121218);border:1px solid var(--border, rgba(255,255,255,0.07));transition:border-color 0.3s}.ds-card:hover{border-color:rgba(255,255,255,0.16)}.ds-card:focus-within{border-color:rgba(255,255,255,0.16)}.ds-card-preview{aspect-ratio:16/9;border-radius:8px;border:1px solid var(--border, rgba(255,255,255,0.07));margin-bottom:1.2rem;background-color:#101016;background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:24px 24px}.ds-card h3{margin:0 0 0.5rem;font-family:'Space Grotesk', sans-serif;font-size:1.2rem;font-weight:600;letter-spacing:-0.01em;color:var(--text, #f2f2f4)}.ds-card p{margin:0 0 1.2rem;font-family:Inter, sans-serif;font-size:0.88rem;line-height:1.6;color:var(--muted, #8a8a9a)}.ds-card .ds-tag{display:inline-block;font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.7rem;padding:0.22rem 0.55rem;border-radius:4px;color:var(--muted, #8a8a9a);border:1px solid var(--border, rgba(255,255,255,0.07))}"
+      "refersTo": "title",
+      "description": "A project as a plate on the sheet: framed screenshot, title with category, one description, hairline action row of text links.",
+      "html": "<article class=\"ds-plate\"><div class=\"ds-plate-frame\"><strong>FinanceOS</strong><small>Personal finance dashboard</small></div><div class=\"ds-plate-head\"><h3>FinanceOS</h3><p>Personal finance dashboard</p></div><p class=\"ds-plate-desc\">A personal finance app for tracking daily income, expenses, budget, and account balance.</p><div class=\"ds-plate-actions\"><button type=\"button\">Details <svg width=\"11\" height=\"11\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h10M8 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.6\" fill=\"none\"/></svg></button><a href=\"#\">Live demo <svg width=\"11\" height=\"11\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M9 2h5v5M14 2 7 9M12 10v4H2V4h4\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/></svg></a></div></article>",
+      "css": ".ds-plate{position:relative;max-width:360px;display:flex;flex-direction:column}.ds-plate-frame{aspect-ratio:16/9;border:1px solid var(--border, rgba(255,255,255,0.07));border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.45rem;background-color:#101016;background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:24px 24px;transition:border-color 0.3s}.ds-plate:hover .ds-plate-frame{border-color:rgba(255,255,255,0.16)}.ds-plate-frame strong{font-family:'Space Grotesk', sans-serif;font-size:1.35rem;font-weight:600;color:var(--text, #f2f2f4)}.ds-plate-frame small{font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted, #8a8a9a)}.ds-plate-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.15rem 0.7rem;margin:1.15rem 0 0.55rem}.ds-plate-head h3{margin:0;font-family:'Space Grotesk', sans-serif;font-size:1.2rem;font-weight:600;letter-spacing:-0.01em;color:var(--text, #f2f2f4)}.ds-plate-head p{margin:0;font-family:Inter, sans-serif;font-size:0.85rem;color:var(--muted, #8a8a9a)}.ds-plate-desc{margin:0 0 1.25rem;font-family:Inter, sans-serif;font-size:0.88rem;line-height:1.6;color:var(--muted, #8a8a9a)}.ds-plate-actions{display:flex;gap:0 1.4rem;padding-top:0.35rem;border-top:1px solid var(--border, rgba(255,255,255,0.07))}.ds-plate-actions button,.ds-plate-actions a{display:inline-flex;align-items:center;gap:0.45rem;min-height:40px;font-family:Inter, sans-serif;font-size:0.85rem;font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:0.3em;transition:color 0.2s,text-decoration-color 0.2s;padding:0;border:0;background:none;cursor:pointer;color:var(--muted, #8a8a9a)}.ds-plate-actions button{color:var(--text, #f2f2f4)}.ds-plate-actions button:hover,.ds-plate-actions a:hover{color:var(--text, #f2f2f4);text-decoration-color:var(--accent, #f97316)}.ds-plate-actions button:focus-visible,.ds-plate-actions a:focus-visible{outline:2px solid var(--accent, #f97316);outline-offset:3px}.ds-plate-actions button:active,.ds-plate-actions a:active{color:var(--text, #f2f2f4)}"
     },
     {
       "name": "Guestbook Input",
@@ -412,7 +424,8 @@
       "Do align dated or categorized lists on the 200px index column with a 2rem gap.",
       "Do alternate section backgrounds between Night Ink (#07070b) and Night Sheet (#0e0e15).",
       "Do caption 3D scenes and screenshots like figures, and let them fade in only once ready.",
-      "Do keep every piece of content visible and static under `prefers-reduced-motion`."
+      "Do keep every piece of content visible and static under `prefers-reduced-motion`.",
+      "Do give every focusable element the 2px Survey Orange focus ring (offset 3px)."
     ],
     "donts": [
       "Don't use glow, neon, or gradient text; emphasis comes from weight, size, or the Pencil Gray step.",
@@ -421,7 +434,8 @@
       "Don't add a second accent color or use `--accent2`.",
       "Don't give cards or panels a shadow.",
       "Don't set headings or body copy in monospace.",
-      "Don't place a label as an eyebrow above a section title."
+      "Don't place a label as an eyebrow above a section title or the hero name.",
+      "Don't add icon tiles or index numbers to project plates; the screenshot identifies the project."
     ]
   }
 }

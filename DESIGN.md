@@ -27,6 +27,12 @@ typography:
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.03em"
+  lead:
+    fontFamily: "Space Grotesk, sans-serif"
+    fontSize: "clamp(1.3rem, 2.1vw, 1.65rem)"
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: "-0.015em"
   title:
     fontFamily: "Space Grotesk, sans-serif"
     fontSize: "1.2rem"
@@ -121,6 +127,12 @@ components:
     backgroundColor: "{colors.graphite-card}"
     rounded: "{rounded.base}"
     padding: "1rem"
+  text-link:
+    textColor: "{colors.chalk}"
+    typography: "{typography.nav}"
+  text-link-muted:
+    textColor: "{colors.pencil-gray}"
+    typography: "{typography.nav}"
   tag:
     textColor: "{colors.pencil-gray}"
     typography: "{typography.mono-data}"
@@ -157,7 +169,7 @@ Confirmed rejections: glow, neon, and gradient text; emoji or cartoon illustrati
 A near-black field in three tonal steps, chalk and pencil grays for text, and one survey orange that marks rather than fills.
 
 ### Primary
-- **Survey Orange** (#f97316): The only marker hue. Section-label rules, the active-nav dot, the primary button, list markers in Experience, the "FIG. 01" caption, project index numbers, guestbook author names, input focus borders (at 40% alpha), the contour field's accent lines, and the brick mug and code keyword on the 3D desk.
+- **Survey Orange** (#f97316): The only marker hue. Section-label rules, the active-nav dot, the primary button, list markers in Experience, the "FIG. 01" caption, the keyboard focus ring, text-link underlines on hover, text selection (at 32% alpha), guestbook author names, input focus borders (at 40% alpha), the contour field's accent lines, and the brick mug and code keyword on the 3D desk.
 - **Survey Orange Lift** (#fb923c): Hover state of Survey Orange fills (primary button, guestbook send button). Never used at rest.
 
 ### Neutral
@@ -188,12 +200,13 @@ A near-black field in three tonal steps, chalk and pencil grays for text, and on
 ### Hierarchy
 - **Display** (600, clamp(3.2rem, 7.6vw, 6.6rem), line-height 0.95, -0.035em): The hero name only. The surname sits in Pencil Gray so the line has rhythm without a gradient.
 - **Headline** (600, clamp(2rem, 3.5vw, 3rem), line-height 1.1, -0.03em, balanced wrapping): Section titles.
-- **Title** (600, 1.2rem, -0.01em): Job role, project card title.
+- **Lead** (500, clamp(1.3rem, 2.1vw, 1.65rem), line-height 1.3, -0.015em, max 30ch, balanced): The positioning sentence under the hero name. One per page.
+- **Title** (600, 1.2rem, -0.01em): Job role, project plate title.
 - **Title Small** (600, 1.05rem, -0.01em): Row headings in the Tech Stack sheet.
-- **Body** (400, 1rem, line-height 1.8, max 500 to 560px): Hero intro, About bio, section leads (0.98rem).
-- **Body Small** (400, 0.88rem, line-height 1.6): Card descriptions, experience bullets (0.92rem, 1.65), contact details.
+- **Body** (400, 1rem, line-height 1.8, max 480 to 560px): Hero intro, About bio, section leads (0.98rem).
+- **Body Small** (400, 0.88rem, line-height 1.6): Project descriptions, experience bullets (0.92rem, 1.65), contact details.
 - **Label** (mono 400, 0.72rem, 0.14em tracking, uppercase): Section labels, legend headers (0.68rem), sheet column headers.
-- **Mono Data** (mono 400, 0.7rem): Tags, dates (0.76rem in the timeline), coordinates, figure captions, project subtitles (uppercase, 0.1em).
+- **Mono Data** (mono 400, 0.7rem): Tags, dates (0.76rem in the timeline), coordinates, figure captions, file-type notes ("PDF").
 
 ### Named Rules
 **The Annotation Rule.** Monospace is only for what a survey sheet annotates: labels, dates, coordinates, tags, captions, column headers. Headings and reading text are never monospace.
@@ -203,7 +216,7 @@ A near-black field in three tonal steps, chalk and pencil grays for text, and on
 - **Container:** 1200px max, centered, with a fluid gutter (clamp(1.25rem, 5vw, 3rem)).
 - **Section rhythm:** 6.5rem vertical padding (5rem at 768px and below); section heads sit 3rem above their content (2.25rem on mobile, 1.75rem in About where the heading leads straight into the bio); sub-sections (Experience, Tech Stack) start 5rem apart (3.5rem on phones).
 - **Index column:** Experience and Tech Stack share a 200px index column plus a 2rem gap, so dates and layer names align and body content starts at the same x.
-- **Card grids:** Projects and certificates use fixed 3 / 2 / 1 columns via flex-wrap with centered incomplete rows (1.5rem gap for projects, 1.2rem for certificates).
+- **Card grids:** Projects and certificates use fixed 3 / 2 / 1 columns via flex-wrap with centered incomplete rows (project plates: 2rem columns, 3.5rem rows; certificates: 1.2rem).
 - **Hero:** full viewport height, copy vertically centered, the legend strip pinned to the bottom edge in 4 columns (2 at 900px, 1 at 640px).
 - **Breakpoints:** 1024px (certificates to 2 columns), 900px (two-column layouts stack), 768px (section padding), 640px (phone: hamburger nav, single columns, sheets become blocks), 480px (footer centers).
 
@@ -212,7 +225,7 @@ A near-black field in three tonal steps, chalk and pencil grays for text, and on
 
 ## Elevation & Depth
 
-Flat. Depth comes from tone: Night Ink, Night Sheet, and Graphite Card step up in lightness, and hairlines separate everything else. Cards never cast shadows.
+Flat. Depth comes from tone: Night Ink, Night Sheet, and Graphite Card step up in lightness, and hairlines separate everything else. Cards never cast shadows, and project plates have no surface at all.
 
 **Shadow Vocabulary**
 - **Floating nav** (`0 8px 32px rgba(0, 0, 0, 0.4)`): Only on the nav pill once the page has scrolled.
@@ -231,16 +244,16 @@ Gently rounded and consistent: 8px for buttons, inputs, icon tiles, and previews
 ## Components
 
 ### Buttons
-Solid and quiet. **Primary:** Survey Orange fill, Night Ink text, 600 weight, 44px tall, 8px radius; hover shifts to Survey Orange Lift and rises 1px. **Outline:** translucent Night Ink with a 6px blur and a Hairline border, Pencil Gray text; hover brightens text to Chalk and the border to rgba(255, 255, 255, 0.2). **Icon button** (project actions, modal close): 40px square, 4% white fill, Hairline border; hover to 7% fill. Focus uses the browser's default ring; there is no custom focus-visible style yet.
+Solid and quiet. **Primary:** Survey Orange fill, Night Ink text, 600 weight, 44px tall, 8px radius; hover shifts to Survey Orange Lift and rises 1px. **Outline:** translucent Night Ink with a 6px blur and a Hairline border, Pencil Gray text; hover brightens text to Chalk and the border to rgba(255, 255, 255, 0.2). **Icon button** (project actions, modal close): 40px square, 4% white fill, Hairline border; hover to 7% fill. Keyboard focus on every control is a 2px Survey Orange outline offset 3px (global `:focus-visible`); inputs keep their orange border tint instead.
 
 ### Navigation
 A floating pill centered at the top: 60% Night Sheet with a 24px blur and a hairline border, darkening to 88% with the floating shadow after scroll. Links are Pencil Gray pills; the active link gets a 7% white fill and a 4px Survey Orange dot under it. Below 640px the links collapse into a hamburger that opens a full-screen Night Ink overlay with large Space Grotesk links.
 
 ### Section Label
-The sheet's annotation mark: a 28px Survey Orange rule, then the label in mono uppercase (Label style). Used as the heading of sub-sections (Experience, Tech Stack) and for the hero role line. It does not sit as an eyebrow above a section title.
+The sheet's annotation mark: a 28px Survey Orange rule, then the label in mono uppercase (Label style). Used as the heading of sub-sections (Experience, Tech Stack). It never sits as an eyebrow above a section title or the hero name.
 
 ### Legend Strip (signature)
-The hero's fact strip: a hairline on top, then 4 columns of `dt`/`dd` pairs, a mono label (0.68rem, 0.14em, Pencil Gray at 70%) over a plain Chalk value, with an optional mono note under it (the coordinates, "15+ projects shipped"). The status entry carries the Status Green dot.
+The hero's fact strip: a hairline on top, then 4 columns of `dt`/`dd` pairs, a mono label (0.68rem, 0.14em, Pencil Gray at full strength for contrast) over a plain Chalk value, with an optional mono note under it (the coordinates, "15+ projects shipped", "Open to new roles"). The status entry carries the Status Green dot and the "Download CV" text link, so the recruiter's door sits with availability while the hero keeps two buttons.
 
 ### Spec Sheet (signature)
 The Tech Stack table: the section label sits in the index-column corner, mono column headers ("At work", "Side projects") beside it, then one hairline-ruled row per layer. "At work" tools are Chalk at 500 weight, side-project tools Pencil Gray, empty cells a faint dash. On phones each row becomes a block with the column name in front of each list, and empty lines are hidden.
@@ -248,8 +261,14 @@ The Tech Stack table: the section label sits in the index-column corner, mono co
 ### Timeline Row
 Experience entries: date in Mono Data in the index column, then role (Title), company (Pencil Gray), square Survey Orange bullet points, and tags. Rows are separated by hairlines.
 
+### Project Plate (signature)
+A project is a plate on the sheet, not a card: a 16:9 screenshot in an 8px Hairline frame, then the title (Title) with its category in Pencil Gray on the same baseline, one description (Body Small), tags, and a hairline action row: "Details" (Chalk, arrow), "Live demo" and "Source" (Pencil Gray, icon), all text links. The Details button stretches over the whole plate, so clicking the screenshot opens the dialog; the outbound links sit above it. Hover brightens the frame to Hairline Lift and scales the screenshot to 1.02. A project without a screenshot shows the survey grid (24px, 4% white lines) with its name and category, never fake interface panels. The impact line lives in the detail dialog.
+
 ### Cards
-Project and certificate cards: Graphite Card, Hairline border, 12px radius, no shadow. Hover brightens the border to Hairline Lift; project screenshots scale to 1.02 inside their 8px frame; certificate cards show a 1px Survey Orange line along the top edge on hover. Project previews are 16:9 screenshots, or a neutral survey grid (24px, 4% white lines) when there is no screenshot.
+Certificate cards, contact links, and the guestbook: Graphite Card, Hairline border, 12px radius, no shadow. Hover brightens the border to Hairline Lift; certificate cards show a 1px Survey Orange line along the top edge on hover.
+
+### Text Links
+The legend's "Download CV" (0.82rem) and the plate actions (0.85rem): weight 500, an underline offset 0.3em that is faint (or transparent) at rest and turns Survey Orange on hover, with a small leading or trailing react-icons glyph. Used where a third button would compete with the primary action.
 
 ### Tags
 Mono Data on a Hairline outline, 4px radius, Pencil Gray. Used for tech on jobs and projects.
@@ -273,6 +292,7 @@ The hero background: Three.js contour lines in near-white (#e6e6ea) with Survey 
 - **Do** alternate section backgrounds between Night Ink (#07070b) and Night Sheet (#0e0e15).
 - **Do** caption 3D scenes and screenshots like figures, and let them fade in only once ready.
 - **Do** keep every piece of content visible and static under `prefers-reduced-motion`.
+- **Do** give every focusable element the 2px Survey Orange focus ring (offset 3px).
 
 ### Don't:
 - **Don't** use glow, neon, or gradient text; emphasis comes from weight, size, or the Pencil Gray step.
@@ -281,4 +301,5 @@ The hero background: Three.js contour lines in near-white (#e6e6ea) with Survey 
 - **Don't** add a second accent color or use `--accent2`.
 - **Don't** give cards or panels a shadow.
 - **Don't** set headings or body copy in monospace.
-- **Don't** place a label as an eyebrow above a section title.
+- **Don't** place a label as an eyebrow above a section title or the hero name.
+- **Don't** add icon tiles or index numbers to project plates; the screenshot identifies the project.
