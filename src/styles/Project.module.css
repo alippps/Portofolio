@@ -4,33 +4,24 @@
 
 /* Fixed column counts (3 / 2 / 1) instead of auto-fill, so every breakpoint
    lands on a predictable grid. Flex-wrap + centring puts an incomplete last
-   row in the middle (5 cards = 3 + 2 centred) instead of leaving a hole on
-   the right. Cards in a row still share one height. */
+   row in the middle (5 plates = 3 + 2 centred) instead of leaving a hole on
+   the right. Plates in a row share one height, so action rows line up. */
 .projectsGrid {
-  --grid-gap: 1.5rem;
+  --grid-gap: 2rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--grid-gap);
+  gap: 3.5rem var(--grid-gap);
 }
 
-/* Column layout + stretch = equal-height cards with actions pinned to the bottom */
+/* A plate, not a card: the framed screenshot is the only box, the text sits
+   on the sheet, and the actions close the plate on a hairline */
 .projCard {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1rem;
+  position: relative;
   display: flex;
   flex-direction: column;
   flex: 0 1 calc((100% - 2 * var(--grid-gap)) / 3);
   min-width: 0;
-  position: relative;
-  overflow: hidden;
-  transition: border-color 0.3s;
-}
-
-.projCard:hover {
-  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .projectPreview {
@@ -38,22 +29,26 @@
   border-radius: var(--radius-sm);
   overflow: hidden;
   position: relative;
-  margin-bottom: 1.2rem;
   background: #111118;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  transition: border-color 0.3s;
+}
+
+.projCard:hover .projectPreview {
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .cardBody {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 0 0.25rem 0.25rem;
+  padding-top: 1.15rem;
 }
 
-/* Placeholder previews (no screenshot): one neutral surface with a faint
-   survey grid, instead of a different colour wash per project */
+/* Placeholder previews (no screenshot): the survey grid with the project's
+   name, instead of fake interface panels */
 .landing,
 .finance,
 .coffee,
@@ -84,86 +79,38 @@
 
 .previewBody {
   aspect-ratio: 16 / 9;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 1rem;
-  align-items: center;
-  padding: 1rem;
-}
-
-.previewPanel {
-  min-height: 96px;
-  border-radius: var(--radius-sm);
-  padding: 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-}
-
-.previewPanel strong {
-  font-family: var(--font-display);
-  font-size: 1rem;
-}
-
-.previewPanel small {
-  color: rgba(255, 255, 255, 0.62);
-  margin-top: 0.25rem;
-}
-
-.previewBars {
-  display: grid;
-  gap: 0.55rem;
-}
-
-.previewBars span {
-  height: 12px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.previewBars span:nth-child(2) {
-  width: 78%;
-}
-
-.previewBars span:nth-child(3) {
-  width: 58%;
-}
-
-.cardTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.85rem;
-}
-
-.projIcon {
-  width: 46px;
-  height: 46px;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
-  display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
+  padding: 1rem;
+  text-align: center;
 }
 
-.projSubtitle {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.6rem;
+.previewBody strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.previewBody small {
   font-family: var(--font-mono);
-  color: var(--muted);
   font-size: 0.7rem;
-  text-transform: uppercase;
   letter-spacing: 0.1em;
-  text-align: right;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-.projIndex {
-  color: var(--accent);
+/* Name and category on one line; the category wraps under on narrow plates */
+.plateHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.7rem;
+  margin-bottom: 0.55rem;
 }
 
 .projTitle {
@@ -171,26 +118,25 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   font-size: 1.2rem;
-  margin-bottom: 0.5rem;
 }
 
-.projDesc,
-.projImpact {
+.projSubtitle {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.projDesc {
   color: var(--muted);
   font-size: 0.88rem;
   line-height: 1.6;
-}
-
-.projImpact {
-  margin-top: 0.75rem;
-  color: rgba(240, 240, 245, 0.74);
 }
 
 .projTags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: 1.2rem;
+  margin-top: 1rem;
+  padding-bottom: 1.25rem;
 }
 
 .projTag {
@@ -205,41 +151,80 @@
 .projectActions {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
   margin-top: auto;
-  padding-top: 1.4rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border);
 }
 
-.projectActions a,
+/* Text actions, underlined like the hero's CV link */
 .detailBtn,
+.projectActions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.detailBtn {
+  color: var(--text);
+}
+
+.detailBtn svg,
+.projectActions a svg {
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
+
+.detailBtn:hover,
+.projectActions a:hover {
+  color: var(--text);
+  text-decoration-color: var(--accent);
+}
+
+/* The Details button covers the whole plate, so the screenshot opens details;
+   the two outbound links sit above that layer */
+.detailBtn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.projectActions a {
+  position: relative;
+  z-index: 1;
+}
+
 .closeBtn {
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--card);
   color: var(--text);
   border-radius: var(--radius-sm);
-  min-width: 40px;
+  width: 40px;
   height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
   cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  transition: border-color 0.2s, background 0.2s;
 }
 
-.detailBtn {
-  padding: 0 0.9rem;
-  min-width: 112px;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-}
-
-.projectActions a:hover,
-.detailBtn:hover,
 .closeBtn:hover {
-  color: var(--text);
   border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.07);
+  background: #1a1a22;
 }
 
 .modalOverlay {
@@ -280,7 +265,15 @@
 .modalTitle {
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 3vw, 2.4rem);
-  margin-bottom: 0.7rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.3rem;
+}
+
+.modalSubtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
 }
 
 .modalTagRow {
@@ -292,6 +285,13 @@
 
 .modalDesc {
   color: var(--muted);
+  line-height: 1.7;
+  max-width: 700px;
+}
+
+.modalImpact {
+  margin-top: 0.75rem;
+  color: var(--text);
   line-height: 1.7;
   max-width: 700px;
 }

@@ -1,8 +1,19 @@
 import { useState } from "react";
-import { FaExternalLinkAlt, FaGithub, FaTimes } from "react-icons/fa";
+import { FaArrowRight, FaExternalLinkAlt, FaGithub, FaTimes } from "react-icons/fa";
 import styles from "../styles/Project.module.css";
 import { projects } from "../data/portfolioData";
 import { useDialog } from "../hooks/useDialog";
+
+// Stand-in for a project without a screenshot: the survey grid with its name,
+// rather than fake interface panels
+function PreviewPlaceholder({ project }) {
+  return (
+    <div className={styles.previewBody}>
+      <strong>{project.title}</strong>
+      <small>{project.subtitle}</small>
+    </div>
+  );
+}
 
 export default function Project() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -21,6 +32,8 @@ export default function Project() {
 
         <div className={styles.projectsGrid}>
           {projects.map((project, index) => (
+            // A plate on the sheet: the framed screenshot carries the card,
+            // the text sits on the page, actions on a hairline below
             <article
               key={project.title}
               className={`${styles.projCard} reveal`}
@@ -38,52 +51,56 @@ export default function Project() {
                     decoding="async"
                   />
                 ) : (
-                  <div className={styles.previewBody}>
-                    <div className={styles.previewPanel}>
-                      <strong>{project.title}</strong>
-                      <small>{project.subtitle}</small>
-                    </div>
-                    <div className={styles.previewBars}>
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                  </div>
+                  <PreviewPlaceholder project={project} />
                 )}
               </div>
 
               <div className={styles.cardBody}>
-                <div className={styles.cardTop}>
-                  <div className={styles.projIcon}>{project.icon}</div>
-                  <span className={styles.projSubtitle}>
-                    <span className={styles.projIndex}>{String(index + 1).padStart(2, "0")}</span>
-                    {project.subtitle}
-                  </span>
+                <div className={styles.plateHead}>
+                  <h3 className={styles.projTitle}>{project.title}</h3>
+                  <p className={styles.projSubtitle}>{project.subtitle}</p>
                 </div>
-
-                <h3 className={styles.projTitle}>{project.title}</h3>
                 <p className={styles.projDesc}>{project.desc}</p>
-                <p className={styles.projImpact}>{project.impact}</p>
 
                 <div className={styles.projTags}>
                   {project.tags.map((tag) => (
                     <span key={tag} className={styles.projTag}>{tag}</span>
                   ))}
                 </div>
+              </div>
 
-                <div className={styles.projectActions}>
-                  <button type="button" className={styles.detailBtn} onClick={() => setSelectedProject(project)}>
-                    View Detail
-                  </button>
-                  {project.liveLink && (
-                    <a href={project.liveLink} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live demo`}>
-                      <FaExternalLinkAlt />
-                    </a>
-                  )}
-                  <a href={project.sourceLink} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} source`}>
-                    <FaGithub />
+              <div className={styles.projectActions}>
+                {/* Stretched over the whole plate, so clicking the screenshot opens details too */}
+                <button
+                  type="button"
+                  className={styles.detailBtn}
+                  onClick={() => setSelectedProject(project)}
+                  aria-haspopup="dialog"
+                  aria-label={`Details: ${project.title}`}
+                >
+                  Details
+                  <FaArrowRight aria-hidden="true" />
+                </button>
+                {project.liveLink && (
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Live demo: ${project.title} (opens in a new tab)`}
+                  >
+                    Live demo
+                    <FaExternalLinkAlt aria-hidden="true" />
                   </a>
-                </div>
+                )}
+                <a
+                  href={project.sourceLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Source: ${project.title} on GitHub (opens in a new tab)`}
+                >
+                  <FaGithub aria-hidden="true" />
+                  Source
+                </a>
               </div>
             </article>
           ))}
@@ -120,28 +137,19 @@ export default function Project() {
                   decoding="async"
                 />
               ) : (
-                <div className={styles.previewBody}>
-                  <div className={styles.previewPanel}>
-                    <strong>{selectedProject.title}</strong>
-                    <small>{selectedProject.subtitle}</small>
-                  </div>
-                  <div className={styles.previewBars}>
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                </div>
+                <PreviewPlaceholder project={selectedProject} />
               )}
             </div>
 
-            <p className="section-label">Case Study</p>
             <h3 id="project-detail-title" className={styles.modalTitle}>{selectedProject.title}</h3>
+            <p className={styles.modalSubtitle}>{selectedProject.subtitle}</p>
             <div className={styles.modalTagRow}>
               {selectedProject.tags.map((tag) => (
                 <span key={tag} className={styles.projTag}>{tag}</span>
               ))}
             </div>
             <p className={styles.modalDesc}>{selectedProject.desc}</p>
+            <p className={styles.modalImpact}>{selectedProject.impact}</p>
 
             <div className={styles.detailGrid}>
               <div>
@@ -161,7 +169,7 @@ export default function Project() {
             <div className={styles.modalActions}>
               {selectedProject.liveLink && (
                 <a className="btn btn-primary" href={selectedProject.liveLink} target="_blank" rel="noreferrer">
-                  Live Demo
+                  Live demo
                 </a>
               )}
               <a
@@ -170,7 +178,7 @@ export default function Project() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Source Code
+                Source code
               </a>
             </div>
           </article>

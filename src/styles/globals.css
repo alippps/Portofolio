@@ -39,6 +39,24 @@ body {
   overflow-x: hidden;
 }
 
+/* Browser surfaces in the sheet's palette instead of OS defaults */
+::selection {
+  background: rgba(249, 115, 22, 0.32);
+  color: var(--text);
+}
+
+html {
+  scrollbar-color: #26262d var(--bg);
+  caret-color: var(--accent);
+}
+
+/* One keyboard focus ring everywhere: the survey-orange marker. Inputs keep
+   their own border tint (they set outline: none in their module). */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 section {
   padding: 6.5rem var(--gutter);
   scroll-margin-top: 80px;

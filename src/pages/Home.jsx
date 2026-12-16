@@ -1,5 +1,7 @@
+import { FaFileDownload } from "react-icons/fa";
 import styles from "../styles/Home.module.css";
 import HeroScene from "../components/HeroScene";
+import { contact } from "../data/portfolioData";
 
 // Mirrors the Tech Stack section, grouped by layer: what I use at work
 // (Angular + Go + PostgreSQL, BIRT on Tomcat, deployed on Kubernetes) and on the side.
@@ -16,15 +18,16 @@ export default function Home() {
 
       <div className={`container ${styles.homeInner}`}>
         <div className={styles.homeCopy}>
-          <p className={styles.homeRole}>Software Developer</p>
           <h1 className={styles.homeH1}>
             Alif <span>Farhan</span>
           </h1>
+          {/* The positioning leads; the role is part of the sentence, not a kicker */}
+          <p className={styles.homeLead}>
+            Software developer who ships fast with AI and keeps the code readable.
+          </p>
           <p className={styles.homeSub}>
-            I build enterprise web apps with Angular and TypeScript at work, and
-            responsive landing pages and dashboards with React on the side, with a
-            focus on clean UI and practical performance. I work fluidly with AI as
-            a collaborative tool.
+            At work I build enterprise web apps with Angular and TypeScript. On the
+            side, responsive landing pages and dashboards with React.
           </p>
 
           <div className={styles.btnRow}>
@@ -66,6 +69,13 @@ export default function Home() {
                 <span className={styles.statusDot} aria-hidden="true" />
                 Available for freelance
               </span>
+              <span className={styles.legendNote}>Open to new roles</span>
+              {/* The recruiter door sits with availability, where a hiring reader looks */}
+              <a href={contact.cv} download="Alif-Farhan-CV.pdf" className={styles.cvLink}>
+                <FaFileDownload aria-hidden="true" />
+                Download CV
+                <span className={styles.cvMeta}>PDF</span>
+              </a>
             </dd>
           </div>
         </dl>

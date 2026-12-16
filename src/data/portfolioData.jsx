@@ -1,14 +1,10 @@
-import { FaAngular, FaGithub, FaInstagram, FaLinkedin, FaRegNewspaper, FaWhatsapp } from "react-icons/fa";
-import { FaFilm, FaRegAddressCard } from "react-icons/fa6";
-import { MdAttachMoney } from "react-icons/md";
-import { GiCoffeeCup } from "react-icons/gi";
+import { FaAngular, FaGithub, FaInstagram, FaLinkedin, FaRegNewspaper } from "react-icons/fa";
 import { IoNewspaper, IoTrophy } from "react-icons/io5";
 import { PiCertificate } from "react-icons/pi";
 
 export const projects = [
   {
-    icon: <FaRegAddressCard size={34} color="#818cf8" />,
-    title: "Landing Page",
+    title: "Coding Studio",
     subtitle: "Event landing page",
     desc: "A responsive landing page built for a Coding Studio collaboration event.",
     impact: "Focused on clear event messaging, mobile layout, and fast loading.",
@@ -23,7 +19,6 @@ export const projects = [
     challenge: "Keeping the layout polished across mobile and desktop while preserving simple content flow.",
   },
   {
-    icon: <MdAttachMoney size={34} color="#34d399" />,
     title: "FinanceOS",
     subtitle: "Personal finance dashboard",
     desc: "A personal finance app for tracking daily income, expenses, budget, and account balance in one workspace — with a login system and improved UI over v1.",
@@ -39,7 +34,6 @@ export const projects = [
     challenge: "Redesigning the v1 layout into a more structured dashboard while adding auth without overcomplicating the flow.",
   },
   {
-    icon: <GiCoffeeCup size={34} color="#f8fafc" />,
     title: "Coffee Shop",
     subtitle: "Cafe website",
     desc: "A modern coffee shop website with product highlights and a warm browsing flow.",
@@ -55,7 +49,6 @@ export const projects = [
     challenge: "Balancing a cozy brand feel with a clean and performant frontend.",
   },
   {
-    icon: <FaFilm size={34} color="#93c5fd" />,
     title: "Al Movie",
     subtitle: "Movie search app",
     desc: "A mini movie app using OMDB data to search and display film information.",
@@ -72,7 +65,6 @@ export const projects = [
   },
 
   {
-    icon: <FaWhatsapp size={34} color="#25D366" />,
     title: "WhatsApp Clone",
     subtitle: "Real-time chat application",
     desc: "A full-stack chat application replicating core WhatsApp features with real-time messaging powered by WebSockets.",
