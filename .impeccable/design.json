@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T11:05:40+00:00",
+  "title": "Design System: Alif Farhan Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "survey-orange": {
+        "role": "primary",
+        "displayName": "Survey Orange",
+        "canonical": "#f97316",
+        "tonalRamp": [
+          "#3a2312",
+          "#6d3b18",
+          "#a75116",
+          "#e7670e",
+          "#f3863a",
+          "#eda878",
+          "#efccb4",
+          "#f9f1ec"
+        ]
+      },
+      "survey-orange-lift": {
+        "role": "primary",
+        "displayName": "Survey Orange Lift",
+        "canonical": "#fb923c",
+        "tonalRamp": [
+          "#3a2412",
+          "#6d3e17",
+          "#a75715",
+          "#e86f0c",
+          "#f48d39",
+          "#eead77",
+          "#efceb3",
+          "#f9f2ec"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#07070b",
+        "tonalRamp": [
+          "#22222b",
+          "#38384c",
+          "#4d4d6f",
+          "#616194",
+          "#8181ac",
+          "#a5a5c0",
+          "#cacad8",
+          "#f1f1f4"
+        ]
+      },
+      "night-sheet": {
+        "role": "neutral",
+        "displayName": "Night Sheet",
+        "canonical": "#0e0e15",
+        "tonalRamp": [
+          "#22222a",
+          "#39394b",
+          "#4f4f6e",
+          "#636391",
+          "#8383aa",
+          "#a6a6bf",
+          "#cbcbd7",
+          "#f1f1f4"
+        ]
+      },
+      "graphite-card": {
+        "role": "neutral",
+        "displayName": "Graphite Card",
+        "canonical": "#121218",
+        "tonalRamp": [
+          "#232329",
+          "#3c3c49",
+          "#535369",
+          "#6a6a8b",
+          "#8888a4",
+          "#aaaabb",
+          "#cdcdd6",
+          "#f1f1f3"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#f2f2f4",
+        "tonalRamp": [
+          "#242428",
+          "#3f3f46",
+          "#585865",
+          "#717184",
+          "#8e8e9f",
+          "#adadb8",
+          "#cfcfd4",
+          "#f2f2f3"
+        ]
+      },
+      "pencil-gray": {
+        "role": "neutral",
+        "displayName": "Pencil Gray",
+        "canonical": "#8a8a9a",
+        "tonalRamp": [
+          "#252528",
+          "#3f3f46",
+          "#595964",
+          "#727283",
+          "#8f8f9e",
+          "#aeaeb7",
+          "#cfcfd3",
+          "#f2f2f3"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(255, 255, 255, 0.07)",
+        "tonalRamp": [
+          "rgba(255, 255, 255, 0.03)",
+          "rgba(255, 255, 255, 0.05)",
+          "rgba(255, 255, 255, 0.07)",
+          "rgba(255, 255, 255, 0.1)",
+          "rgba(255, 255, 255, 0.13)",
+          "rgba(255, 255, 255, 0.16)",
+          "rgba(255, 255, 255, 0.2)",
+          "rgba(255, 255, 255, 0.3)"
+        ]
+      },
+      "hairline-lift": {
+        "role": "neutral",
+        "displayName": "Hairline Lift",
+        "canonical": "rgba(255, 255, 255, 0.16)",
+        "tonalRamp": [
+          "rgba(255, 255, 255, 0.03)",
+          "rgba(255, 255, 255, 0.05)",
+          "rgba(255, 255, 255, 0.07)",
+          "rgba(255, 255, 255, 0.1)",
+          "rgba(255, 255, 255, 0.13)",
+          "rgba(255, 255, 255, 0.16)",
+          "rgba(255, 255, 255, 0.2)",
+          "rgba(255, 255, 255, 0.3)"
+        ]
+      },
+      "status-green": {
+        "role": "state",
+        "displayName": "Status Green",
+        "canonical": "#4ade80",
+        "tonalRamp": [
+          "#183522",
+          "#23613a",
+          "#2a9350",
+          "#2bca65",
+          "#53da84",
+          "#88dda7",
+          "#bce7cb",
+          "#edf7f1"
+        ]
+      },
+      "sent-green": {
+        "role": "state",
+        "displayName": "Sent Green",
+        "canonical": "#22c55e",
+        "tonalRamp": [
+          "#173522",
+          "#23623a",
+          "#299450",
+          "#2acb65",
+          "#51db84",
+          "#87dea7",
+          "#bbe7cb",
+          "#edf7f1"
+        ]
+      },
+      "error-red": {
+        "role": "state",
+        "displayName": "Error Red",
+        "canonical": "#f87171",
+        "tonalRamp": [
+          "#391313",
+          "#6b1a1a",
+          "#a31919",
+          "#e21313",
+          "#ef3e3e",
+          "#ea7b7b",
+          "#edb5b5",
+          "#f9ecec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero name only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Job role, project card title."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Row headings in the Tech Stack sheet."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Hero intro, About bio, section leads."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Card descriptions, experience bullets, contact details."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Navigation pill links."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Primary and outline button labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Section labels, legend headers, sheet column headers (uppercase)."
+      },
+      "mono-data": {
+        "displayName": "Mono Data",
+        "purpose": "Tags, dates, coordinates, figure captions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-nav",
+        "value": "0 8px 32px rgba(0, 0, 0, 0.4)",
+        "purpose": "Nav pill after the page has scrolled."
+      },
+      {
+        "name": "modal",
+        "value": "0 32px 90px rgba(0, 0, 0, 0.45)",
+        "purpose": "Project case-study dialog."
+      }
+    ],
+    "motion": [
+      {
+        "name": "reveal",
+        "value": "opacity 0.7s ease, transform 0.7s ease (from translateY(30px))",
+        "purpose": "Section reveal on scroll."
+      },
+      {
+        "name": "hero-stagger",
+        "value": "fadeUp 0.7s ease, 0.06s steps",
+        "purpose": "Hero role, name, intro, buttons, legend on load."
+      },
+      {
+        "name": "nav-enter",
+        "value": "pillIn 0.6s ease",
+        "purpose": "Nav pill drops in on load."
+      },
+      {
+        "name": "hover",
+        "value": "0.2s to 0.3s ease on color, border-color, background, transform",
+        "purpose": "All hover states."
+      },
+      {
+        "name": "scene-ready",
+        "value": "opacity 1s (brick) / 1.6s (contour) ease",
+        "purpose": "3D canvases fade in once rendered."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.01ms, reveals shown immediately",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "cert-2col",
+        "value": "1024px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "small",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action (View Projects); one per view.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#project\">View Projects</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0.75rem 1.5rem;border-radius:8px;background:var(--accent, #f97316);color:#07070b;font-family:Inter, sans-serif;font-size:0.88rem;font-weight:600;letter-spacing:0.01em;text-decoration:none;border:none;transition:transform 0.2s,background 0.2s}.ds-btn-primary:hover{background:#fb923c;transform:translateY(-1px)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent, #f97316);outline-offset:3px}.ds-btn-primary:active{transform:translateY(0)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action next to the primary (Get in Touch); legible over the contour field.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#contact\">Get in Touch</a>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0.75rem 1.5rem;border-radius:8px;background:rgba(7,7,11,0.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--border, rgba(255,255,255,0.07));color:var(--muted, #8a8a9a);font-family:Inter, sans-serif;font-size:0.88rem;font-weight:600;letter-spacing:0.01em;text-decoration:none;transition:transform 0.2s,color 0.2s,border-color 0.2s}.ds-btn-outline:hover{color:var(--text, #f2f2f4);border-color:rgba(255,255,255,0.2);transform:translateY(-1px)}.ds-btn-outline:focus-visible{outline:2px solid var(--accent, #f97316);outline-offset:3px}.ds-btn-outline:active{transform:translateY(0)}"
+    },
+    {
+      "name": "Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Floating section navigation with the active orange dot.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#home\">Home</a><a class=\"ds-nav-active\" href=\"#about\">About</a><a href=\"#project\">Project</a><a href=\"#contact\">Contact</a></nav>",
+      "css": ".ds-nav{display:inline-flex;gap:0.15rem;padding:0.42rem 0.5rem;border-radius:100px;background:rgba(14,14,21,0.6);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.09)}.ds-nav a{position:relative;padding:0.42rem 0.95rem;border-radius:100px;font-family:Inter, sans-serif;font-size:0.82rem;font-weight:500;letter-spacing:0.01em;color:var(--muted, #8a8a9a);text-decoration:none;transition:color 0.2s,background 0.2s}.ds-nav a:hover{color:var(--text, #f2f2f4);background:rgba(255,255,255,0.06)}.ds-nav a:focus-visible{outline:2px solid var(--accent, #f97316);outline-offset:2px}.ds-nav a:active{background:rgba(255,255,255,0.09)}.ds-nav .ds-nav-active{color:var(--text, #f2f2f4);background:rgba(255,255,255,0.07)}.ds-nav .ds-nav-active::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--accent, #f97316)}"
+    },
+    {
+      "name": "Section Label",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Annotation mark that heads a sub-section (Experience, Tech Stack).",
+      "html": "<h3 class=\"ds-label\">Experience</h3>",
+      "css": ".ds-label{display:flex;align-items:center;gap:0.75rem;margin:0;font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.72rem;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted, #8a8a9a)}.ds-label::before{content:'';width:28px;height:1px;flex-shrink:0;background:var(--accent, #f97316)}"
+    },
+    {
+      "name": "Legend Strip",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Hero facts written as map-legend entries: mono label over a plain value.",
+      "html": "<dl class=\"ds-legend\"><div><dt>Based</dt><dd>Jakarta, Indonesia<span>6.21° S, 106.85° E</span></dd></div><div><dt>Experience</dt><dd>2+ years<span>15+ projects shipped</span></dd></div><div><dt>Status</dt><dd><i></i>Available for freelance</dd></div></dl>",
+      "css": ".ds-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2rem;margin:0;padding-top:1.4rem;border-top:1px solid var(--border, rgba(255,255,255,0.07))}.ds-legend dt{font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted, #8a8a9a);opacity:0.7;margin-bottom:0.5rem}.ds-legend dd{margin:0;font-family:Inter, sans-serif;font-size:0.86rem;line-height:1.55;color:var(--text, #f2f2f4)}.ds-legend dd span{display:block;font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.74rem;color:var(--muted, #8a8a9a)}.ds-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:0.55rem}"
+    },
+    {
+      "name": "Spec Sheet",
+      "kind": "custom",
+      "refersTo": "title-small",
+      "description": "Tech Stack table: one hairline row per layer, work vs side projects by column.",
+      "html": "<table class=\"ds-sheet\"><thead><tr><td>Tech Stack</td><th>At work</th><th>Side projects</th></tr></thead><tbody><tr><th>Frontend</th><td class=\"ds-work\">Angular &nbsp; TypeScript</td><td>React &nbsp; Next.js</td></tr><tr><th>Infra</th><td class=\"ds-work\">Kubernetes &nbsp; Tomcat</td><td>Docker</td></tr></tbody></table>",
+      "css": ".ds-sheet{width:100%;border-collapse:collapse;text-align:left}.ds-sheet thead td,.ds-sheet thead th{padding:0 2rem 1.25rem 0;border-bottom:1px solid var(--border, rgba(255,255,255,0.07));font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.72rem;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted, #8a8a9a)}.ds-sheet tbody th,.ds-sheet tbody td{padding:1.3rem 2rem 1.3rem 0;border-bottom:1px solid var(--border, rgba(255,255,255,0.07));vertical-align:baseline;font-family:Inter, sans-serif;font-size:0.95rem;color:var(--muted, #8a8a9a)}.ds-sheet tbody th{font-family:'Space Grotesk', sans-serif;font-size:1.05rem;font-weight:600;letter-spacing:-0.01em;color:var(--text, #f2f2f4)}.ds-sheet .ds-work{color:var(--text, #f2f2f4);font-weight:500}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Tech tag on jobs and projects.",
+      "html": "<span class=\"ds-tag\">PostgreSQL</span>",
+      "css": ".ds-tag{display:inline-block;font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.7rem;padding:0.22rem 0.55rem;border-radius:4px;color:var(--muted, #8a8a9a);border:1px solid var(--border, rgba(255,255,255,0.07))}"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat graphite card with a 16:9 preview; border brightens on hover.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-preview\"></div><h3>FinanceOS</h3><p>A personal finance app for tracking daily income, expenses, budget, and account balance.</p><span class=\"ds-tag\">TypeScript</span></article>",
+      "css": ".ds-card{max-width:360px;padding:1rem;border-radius:12px;background:var(--card, #121218);border:1px solid var(--border, rgba(255,255,255,0.07));transition:border-color 0.3s}.ds-card:hover{border-color:rgba(255,255,255,0.16)}.ds-card:focus-within{border-color:rgba(255,255,255,0.16)}.ds-card-preview{aspect-ratio:16/9;border-radius:8px;border:1px solid var(--border, rgba(255,255,255,0.07));margin-bottom:1.2rem;background-color:#101016;background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:24px 24px}.ds-card h3{margin:0 0 0.5rem;font-family:'Space Grotesk', sans-serif;font-size:1.2rem;font-weight:600;letter-spacing:-0.01em;color:var(--text, #f2f2f4)}.ds-card p{margin:0 0 1.2rem;font-family:Inter, sans-serif;font-size:0.88rem;line-height:1.6;color:var(--muted, #8a8a9a)}.ds-card .ds-tag{display:inline-block;font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;font-size:0.7rem;padding:0.22rem 0.55rem;border-radius:4px;color:var(--muted, #8a8a9a);border:1px solid var(--border, rgba(255,255,255,0.07))}"
+    },
+    {
+      "name": "Guestbook Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Guestbook text field; focus tints the border Survey Orange.",
+      "html": "<input class=\"ds-input\" placeholder=\"Your name (optional)\" />",
+      "css": ".ds-input{width:100%;max-width:360px;background:var(--card, #121218);border:1px solid var(--border, rgba(255,255,255,0.07));border-radius:8px;padding:0.6rem 0.9rem;color:var(--text, #f2f2f4);font-family:Inter, sans-serif;font-size:0.83rem;outline:none;transition:border-color 0.2s}.ds-input::placeholder{color:var(--muted, #8a8a9a);opacity:0.5}.ds-input:hover{border-color:rgba(255,255,255,0.12)}.ds-input:focus-visible,.ds-input:focus{border-color:rgba(249,115,22,0.4)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Survey Sheet",
+    "overview": "The page is an annotated survey sheet of one developer. The hero is a contour field, the city carries its coordinates (6.21° S, 106.85° E), facts sit in a legend instead of chips, the 3D desk is captioned as a figure (\"FIG. 01\"), and lists are ruled with hairlines like a field table. Nothing shouts. The work, meaning the project screenshots, the two Three.js scenes, and the shipped links, carries the visual interest while the chrome stays quiet and exact.\n\nThe field is dark (Night Ink) with chalk text and a single marker color, Survey Orange, used the way a surveyor uses a stake flag: sparingly, to mark a point that matters. Structure comes from 1px hairlines and a fixed index column, not from boxes, shadows, or color fills. Monospace is the annotation voice (labels, dates, coordinates, tags, captions); Space Grotesk carries headings; Inter carries reading text.\n\nConfirmed rejections: glow, neon, and gradient text; emoji or cartoon illustration standing in for icons or personality; frosted glass cards.",
+    "keyCharacteristics": [
+      "Dark field, chalk text, one orange marker.",
+      "Hairline rules and an index column instead of boxes.",
+      "Facts written as legend entries: a mono label, then a plain value.",
+      "Figures with captions; the 3D scenes are content, not background noise.",
+      "Flat surfaces separated by tone; shadow only on floating chrome."
+    ],
+    "rules": [
+      {
+        "name": "The One Marker Rule",
+        "body": "Survey Orange marks points; it never fills an area larger than a button. There is no second accent: `--accent2` (#22d3ee) is defined in `globals.css` but unused, and stays unused.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Structure is drawn with 1px Hairline rules. On hover a border brightens to Hairline Lift; it never gains a glow or a colored edge.",
+        "section": "colors"
+      },
+      {
+        "name": "The Annotation Rule",
+        "body": "Monospace is only for what a survey sheet annotates: labels, dates, coordinates, tags, captions, column headers. Headings and reading text are never monospace.",
+        "section": "typography"
+      },
+      {
+        "name": "The Index Column Rule",
+        "body": "Anything that lists entries over time or by category uses the 200px index column and hairline-separated rows, so the page reads as one ruled sheet.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Only chrome that floats above moving or scrolling content (the nav, the modal, the mobile menu) gets a shadow or a backdrop blur. Cards and panels stay flat and opaque.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Survey Orange (#f97316) only as a marker: rules, dots, the primary button, list markers, captions, focus tints.",
+      "Do draw structure with 1px Hairline rules (rgba(255, 255, 255, 0.07)) and brighten them to rgba(255, 255, 255, 0.16) on hover.",
+      "Do write facts as legend entries: a mono label, then a plain Chalk value.",
+      "Do align dated or categorized lists on the 200px index column with a 2rem gap.",
+      "Do alternate section backgrounds between Night Ink (#07070b) and Night Sheet (#0e0e15).",
+      "Do caption 3D scenes and screenshots like figures, and let them fade in only once ready.",
+      "Do keep every piece of content visible and static under `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "Don't use glow, neon, or gradient text; emphasis comes from weight, size, or the Pencil Gray step.",
+      "Don't use emoji or cartoon illustration as icons or decoration; icons come from react-icons.",
+      "Don't put frosted glass or backdrop blur on cards; blur belongs only to floating chrome.",
+      "Don't add a second accent color or use `--accent2`.",
+      "Don't give cards or panels a shadow.",
+      "Don't set headings or body copy in monospace.",
+      "Don't place a label as an eyebrow above a section title."
+    ]
+  }
+}
